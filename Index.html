@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SMART EXAM KODING &amp; KA</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<style>
+:root{--b:#1456c8;--bd:#0b2f73;--bl:#e8f0fe;--o:#f28c1e;--g:#16a34a;--r:#dc2626;--t:#14213d;--m:#64748b;--bg:#f3f6fc;--c:#fff;--bo:#d6deee}
+@media(prefers-color-scheme:dark){:root{--t:#e6ecfa;--m:#9fb0cf;--bg:#0c1426;--c:#141f38;--bo:#2a3a60;--bl:#1b2b52}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--t)}
+.top{background:linear-gradient(135deg,var(--bd),var(--b));color:#fff;padding:14px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.top h1{font-size:18px;margin:0}.top small{opacity:.85}.logo{font-size:30px}
+.wrap{max-width:980px;margin:18px auto;padding:0 14px}.card{background:var(--c);border:1px solid var(--bo);border-radius:14px;padding:20px;margin-bottom:14px}
+h2{margin:0 0 10px;font-size:20px}label{display:block;font-weight:600;margin:12px 0 4px;font-size:14px}
+input{width:100%;padding:11px;border:1px solid var(--bo);border-radius:9px;font-size:16px;background:var(--bg);color:var(--t)}
+.btn{background:var(--o);color:#fff;border:0;border-radius:10px;padding:12px 20px;font-weight:700;font-size:15px;cursor:pointer}.btn.p{background:var(--b)}.btn.s{background:var(--m)}.btn:disabled{opacity:.5}
+.err{color:var(--r);font-weight:600;margin-top:8px}.hide{display:none}
+.hero{text-align:center;padding:10px 0}.hero .logo{font-size:54px}.hero h2{font-size:26px;color:var(--b)}
+ol li{margin:6px 0}.bar{height:10px;background:var(--bo);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g);transition:width .3s}
+#hd{position:sticky;top:0;z-index:5;background:var(--c);border-bottom:1px solid var(--bo);padding:10px 14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#tm{font:700 22px ui-monospace,monospace;color:var(--b);background:var(--bl);padding:4px 12px;border-radius:9px}#tm.w{color:#fff;background:var(--r)}
+.g{display:grid;grid-template-columns:1fr 250px;gap:14px}@media(max-width:760px){.g{grid-template-columns:1fr}}
+.chip{display:inline-block;background:var(--bl);color:var(--b);border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700}
+.q{font-size:17px;line-height:1.55;white-space:pre-wrap;animation:in .25s}@keyframes in{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+code,pre{font-family:ui-monospace,Consolas,monospace;background:#0f172a;color:#e2e8f0;border-radius:6px}code{padding:1px 6px;font-size:.92em}pre{padding:12px;overflow:auto;margin:10px 0;white-space:pre}
+.op{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--bo);border-radius:11px;padding:11px 13px;margin:8px 0;cursor:pointer;animation:in .25s}
+.op b{background:var(--bl);color:var(--b);min-width:28px;height:28px;border-radius:50%;display:grid;place-items:center}.op:hover{border-color:var(--b)}
+.op.on{border-color:var(--b);background:var(--b);color:#fff}.op.on b{background:#fff}
+.nv{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.nv button{padding:9px 0;border-radius:8px;border:2px solid transparent;color:#fff;font-weight:700;cursor:pointer;background:var(--r)}
+.nv button.a{background:var(--g)}.nv button.cur{border-color:var(--bd);background:var(--b);outline:3px solid var(--o)}
+.row{display:flex;justify-content:space-between;gap:10px;margin-top:14px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--o);color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;z-index:20}
+.modal{position:fixed;inset:0;background:#0009;display:grid;place-items:center;z-index:30;padding:14px}.modal .card{max-width:420px;width:100%}
+.big{font-size:56px;font-weight:800;color:var(--b);text-align:center}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px;border-bottom:1px solid var(--bo);text-align:left}th{cursor:pointer;background:var(--bl)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.stat{background:var(--bl);border-radius:11px;padding:12px;text-align:center}.stat b{display:block;font-size:24px;color:var(--b)}
+.ch div.r{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:13px}.ch .l{width:90px}.ch .f{background:var(--o);height:18px;border-radius:5px;min-width:2px}.sc{overflow:auto}
+</style></head><body>
+<div class="top"><span class="logo">💻🤖</span><div><h1>SMART EXAM KODING &amp; KA</h1><small>SMA NEGERI 1 PUNGGUR · ASAS GANJIL TAHUN PELAJARAN 2026/2027</small></div></div>
+<div id="hd" class="hide"></div>
+<div class="wrap" id="app"></div>
+<script>
+const run=(f,...a)=>new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[f](...a));
+const GR=["Algoritma dan flowchart","Dasar pemrograman Python","Operasi matematika dan logika","Kecerdasan Artifisial dan penerapannya","Etika dan tanggung jawab penggunaan KA","Prompt engineering","Design thinking dan pengembangan solusi"];
+const GM=[0,2,0,0,1,1,1,1,2,2,2,2,1,1,0,2,2,2,2,1,3,3,4,4,4,4,4,3,4,4,5,5,5,5,6,6,6,6,6,6];
+// [soal, kode (opsional), [A,B,C,D,E]]
+const Q=[
+["Sebuah flowchart menghitung luas persegi dengan alur: Mulai → Input `s` → `L = s * s` → Cetak `L` → Selesai. Seorang siswa mengubah proses menjadi `L = s + s`. Jika `s = 5`, pernyataan yang benar adalah ...","",["Hasilnya sama, karena keduanya memakai variabel `s`","Hasilnya sama, yaitu 10","Hasilnya berbeda, karena yang dicetak 10 sedangkan seharusnya 25","Hasilnya berbeda, karena yang dicetak 25 sedangkan seharusnya 10","Hasilnya tidak dapat ditentukan"]],
+["Siswa menulis rumus keliling persegi panjang dengan kode `K = 2 * p + l`. Jika `p = 5` dan `l = 3`, nilai yang dicetak program adalah ...","",["16","15","11","13","8"]],
+["Simbol flowchart yang tepat untuk memeriksa kondisi `n % 2 == 0` (apakah bilangan genap) adalah ...","",["Persegi panjang","Jajargenjang","Belah ketupat","Oval","Lingkaran kecil"]],
+["Simbol flowchart yang digunakan untuk proses memasukkan nilai `p` dan `l` dari pengguna adalah ...","",["Belah ketupat","Jajargenjang","Oval","Persegi panjang","Anak panah"]],
+["Output dari `print(10 % 3)` adalah ...","",["3","0","3.33","10","1"]],
+["Perhatikan program berikut:","a, b, c = 6, 9, 12\nprint(a + b + c / 3)\nOutput program tersebut adalah ...".split("\n").slice(0,2).join("\n"),["9.0","10.0","19.0","27.0","9"],"Output program tersebut adalah ..."],
+["Perhatikan program berikut:","hasil = 1\nfor i in range(1, 5):\n    hasil = hasil * i\nprint(hasil)",["120","10","15","24","5"],"Output program tersebut adalah ..."],
+["Agar program pada soal nomor 7 menghitung 5! (bukan 4!), angka batas pada `range(1, ...)` harus diganti menjadi ...","",["5","6","7","4","120"]],
+["Rumus jumlah bilangan 1 sampai n adalah `n * (n + 1) / 2`. Jika `n = 100`, hasil perhitungannya adalah ...","",["5000","5100","10100","5150","5050"]],
+["Program konversi suhu menggunakan rumus `F = C * 9 / 5 + 32`. Jika `C = 100`, nilai `F` yang dicetak adalah ...","",["212.0","132.0","180.0","273.0","100.0"]],
+["Rumus bunga sederhana: `bunga = modal * r * t / 100`. Jika `modal = 2000`, `r = 5`, dan `t = 2`, nilai bunga yang diperoleh adalah ...","",["20","100","2000","200","400"]],
+["Rumus Pythagoras ditulis `c = (a**2 + b**2) ** 0.5`. Jika `a = 3` dan `b = 4`, nilai `c` yang dicetak adalah ...","",["7.0","25.0","12.5","1.0","5.0"]],
+["Perhatikan program berikut, dengan input pengguna 2 dan 3:","a = input()\nb = input()\nprint(a + b)",["5","23","6","2+3","Terjadi error"],"Output program tersebut adalah ..."],
+["Fungsi yang harus ditambahkan pada `input()` agar program nomor 13 mencetak hasil penjumlahan yang benar, yaitu 5, adalah ...","",["str","len","int","print","type"]],
+["Sebuah flowchart berisi alur: `i = 1`, `total = 0` → pertanyaan \"`i <= 3`?\" → jika Ya: `total = total + i`, `i = i + 1`, lalu kembali ke pertanyaan; jika Tidak: cetak `total`. Nilai yang dicetak adalah ...","",["3","5","10","6","0"]],
+["Rumus suku ke-n deret aritmetika adalah `Un = a + (n - 1) * b`. Jika `a = 2`, `b = 3`, dan `n = 10`, nilai `Un` yang dihasilkan program adalah ...","",["29","27","32","30","35"]],
+["Toko memberi diskon 25% dengan kode `bayar = harga - harga * 25 / 100`. Jika `harga = 200000`, jumlah yang harus dibayar adalah ...","",["50000","150000","175000","25000","225000"]],
+["Siswa membuat program luas lingkaran dengan kode `L = 3.14 * r * 2`. Nilai luas yang seharusnya dihasilkan oleh rumus yang benar (`3.14 * r ** 2`) untuk `r = 10` adalah ...","",["62.8","31.4","100.0","628.0","314.0"]],
+["Volume balok dihitung dengan `p * l * t`. Jika ketiga ukuran (`p`, `l`, `t`) dijadikan dua kali lipat, volume balok menjadi ... kali lipat dari semula.","",["2","4","8","6","16"]],
+["Perhatikan program berikut:","a = 12\nb = 18\nwhile b != 0:\n    a, b = b, a % b\nprint(a)",["2","3","12","18","6"],"Program ini menerapkan algoritma Euclid. Output program tersebut adalah ..."],
+["Ponsel yang terbuka otomatis saat mengenali wajah pemiliknya memakai cabang KA yang disebut computer ...","",["Learning","Vision","Network","Science","Language"]],
+["Asisten digital mengubah ucapan pengguna menjadi teks tertulis. Teknologi ini disebut pengenalan ...","",["Wajah","Tulisan","Suara","Gerak","Sidik jari"]],
+["Sebuah video memperlihatkan tokoh terkenal mengucapkan hal yang tidak pernah ia katakan, padahal dibuat dengan KA. Konten manipulatif ini disebut ...","",["Deepfake","Phishing","Malware","Spam","Clickbait"]],
+["Sistem pengenal wajah akurat untuk satu kelompok tetapi sering salah pada kelompok lain karena data latihnya kurang beragam. Masalah etika ini disebut ...","",["Halusinasi","Akuntabilitas","Privasi","Deepfake","Bias"]],
+["Aplikasi pinjaman online menolak pengajuan nasabah tanpa menjelaskan alasannya. Prinsip etika KA yang dilanggar adalah ...","",["Keamanan","Efisiensi","Inklusivitas","Transparansi","Kecepatan"]],
+["Jika KA dipakai untuk merekomendasikan vonis pengadilan, pihak yang tetap memikul tanggung jawab akhir atas keputusan adalah ...","",["Manusia","Algoritma","Komputer","Data","Model KA"]],
+["Sebuah perusahaan mengumpulkan foto wajah warga tanpa izin untuk melatih KA. Hak yang dilanggar adalah ...","",["Hak merek","Kebebasan berpendapat","Privasi","Hak atas pendidikan","Hak memilih"]],
+["Profesi di bidang KA yang mengolah dan menganalisis data besar untuk melatih model disebut ... data.","",["Operator","Ilmuwan","Entri","Pustakawan","Teknisi"]],
+["Keputusan yang menyangkut nyawa manusia tidak boleh sepenuhnya diserahkan kepada KA karena KA tidak memiliki pertimbangan ...","",["Kecepatan","Memori","Energi","Bahasa","Moral"]],
+["Seseorang memakai KA untuk meniru gaya lukisan seorang seniman, lalu menjualnya tanpa izin. Hukum yang dilanggar adalah hak ...","",["Merek","Paten","Privasi","Cipta","Waris"]],
+["Kalimat perintah yang diketik pengguna agar KA generatif menghasilkan teks atau gambar disebut ...","",["Sintaks","Dataset","Prompt","Token","Parameter"]],
+["Siswa menulis prompt \"Kamu adalah guru informatika berpengalaman. Jelaskan perulangan untuk siswa SMA.\" Teknik yang digunakan adalah prompt berbasis ...","",["Peran","Contoh (few-shot)","Rantai pikiran","Zero-shot","Gambar"]],
+["KA generatif menyebutkan nama buku dan penulis yang ternyata tidak pernah ada, tetapi disampaikan dengan sangat meyakinkan. Fenomena ini disebut ...","",["Bias","Halusinasi","Overfitting","Deepfake","Plagiarisme"]],
+["Sebelum mengutip jawaban KA dalam tugas, siswa mencocokkannya dengan sumber tepercaya. Langkah evaluasi ini disebut ...","",["Generalisasi","Duplikasi","Kompilasi","Enkripsi","Verifikasi"]],
+["Tim siswa mewawancarai guru dan teman untuk memahami kesulitan mereka sebelum merancang chatbot sekolah. Tahap design thinking ini adalah ...","",["Definisi","Ideasi","Prototipe","Empati","Uji"]],
+["Setelah wawancara, tim menulis rumusan \"Siswa kelas X membutuhkan cara cepat mengetahui jadwal ujian\". Tahap design thinking ini adalah ...","",["Empati","Ideasi","Definisi","Prototipe","Uji"]],
+["Tim menuliskan 20 ide fitur chatbot dalam 10 menit tanpa saling menilai. Tahap design thinking ini adalah ...","",["Ideasi","Empati","Definisi","Prototipe","Uji"]],
+["Tim menggambar alur percakapan chatbot di kertas sebagai versi awal yang sederhana. Tahap design thinking ini adalah ...","",["Empati","Prototipe","Ideasi","Definisi","Uji"]],
+["Sepuluh siswa diminta mencoba chatbot tersebut, lalu keluhan mereka dicatat. Tahap design thinking ini adalah ...","",["Empati","Definisi","Ideasi","Prototipe","Uji"]],
+["Hasil uji menunjukkan chatbot sering salah menjawab, sehingga tim kembali memperbaiki rancangan dan mengujinya lagi. Proses pengulangan siklus ini disebut ...","",["Rekursi","Debugging","Normalisasi","Iterasi","Deployment"]]
+];
+const L="ABCDE",$=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const fm=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
+let S={ans:Array(40).fill('-'),i:0,id:null,tok:null,end:0,off:0,tick:null,warned:{}};
+const fmt=ms=>ms?new Date(ms).toLocaleString('id-ID'):'-';
+
+function login(msg){ $('#hd').classList.add('hide'); app.innerHTML=`<div class="card"><div class="hero"><div class="logo">🎓</div><h2>UJIAN DIGITAL ASAS<br>KODING &amp; KECERDASAN ARTIFISIAL</h2><p>Kelas X · 40 soal · 90 menit</p></div>
+<label>Nama lengkap</label><input id="n" autocomplete="off"><label>Kelas (contoh: X-1)</label><input id="k"><label>Nomor absen</label><input id="a" inputmode="numeric"><label>NIS (opsional)</label><input id="s" inputmode="numeric">
+<div class="err">${msg||''}</div><p><button class="btn" id="go">MULAI UJIAN</button> <button class="btn s" id="gr">Login Guru</button></p></div>`;
+ $('#gr').onclick=guruLogin;
+ $('#go').onclick=()=>{const id={nama:$('#n').value.trim(),kelas:$('#k').value.trim(),absen:$('#a').value.trim(),nis:$('#s').value.trim()};
+  if(!id.nama||!id.kelas||!id.absen)return login('Nama, kelas, dan nomor absen wajib diisi.');S.id=id;petunjuk();};}
+function petunjuk(){ app.innerHTML=`<div class="card"><h2>Konfirmasi Identitas</h2><p><b>${esc(S.id.nama)}</b><br>Kelas ${esc(S.id.kelas)} · Absen ${esc(S.id.absen)}${S.id.nis?' · NIS '+esc(S.id.nis):''}</p>
+<h2>Petunjuk Ujian</h2><ol><li>Bacalah setiap soal dengan teliti.</li><li>Pilih satu jawaban yang paling benar.</li><li>Jumlah soal sebanyak 40 nomor.</li><li>Setiap soal memiliki bobot nilai yang sama.</li><li>Waktu pengerjaan 90 menit.</li><li>Berpindah soal dengan tombol navigasi.</li><li>Jawaban tersimpan secara otomatis.</li><li>Pastikan semua soal sudah dijawab sebelum mengakhiri ujian.</li><li>Setelah dikirim, jawaban tidak dapat diubah.</li></ol>
+<div class="err" id="e"></div><button class="btn s" id="bk">Ubah identitas</button> <button class="btn" id="ok">IDENTITAS BENAR, KERJAKAN</button></div>`;
+ $('#bk').onclick=()=>login();
+ $('#ok').onclick=async()=>{$('#ok').disabled=true;try{const r=await run('mulai',S.id);if(r.error){$('#e').textContent=r.error;$('#ok').disabled=false;return}begin(r)}catch(e){$('#e').textContent='Gagal terhubung ke server: '+e.message;$('#ok').disabled=false}};}
+function begin(r){ S.tok=r.token;S.ans=r.jawaban.split('');S.end=r.mulai+r.durasi;S.off=r.serverNow-Date.now();S.warned={};S.i=Math.max(0,S.ans.indexOf('-'));
+ try{localStorage.setItem('se_tok',r.token)}catch(e){} S.id={nama:r.nama,kelas:r.kelas};
+ $('#hd').classList.remove('hide');draw();clearInterval(S.tick);S.tick=setInterval(tick,1000);tick();}
+function left(){return S.end-(Date.now()+S.off)}
+function tick(){const l=left();if(l<=0){clearInterval(S.tick);toast('Waktu habis! Jawaban dikirim otomatis.');return submit()}
+ const m=Math.floor(l/60000),s=Math.floor(l%60000/1000),t=$('#tm');if(t){t.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');t.classList.toggle('w',l<=300000)}
+ [15,5].forEach(x=>{if(l<=x*60000&&!S.warned[x]){S.warned[x]=1;toast('⏰ Waktu tersisa '+x+' menit!')}});}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),4500)}
+function draw(){const done=S.ans.filter(x=>x!=='-').length,q=Q[S.i];
+ $('#hd').innerHTML=`<span id="tm">--:--</span><div style="flex:1;min-width:160px"><b>${esc(S.id.nama)}</b> · Terjawab ${done} · Belum ${40-done} · ${Math.round(done/40*100)}%<div class="bar"><i style="width:${done/40*100}%"></i></div></div>`;
+ const code=q[1]?`<pre>${esc(q[1])}</pre>`:'';
+ app.innerHTML=`<div class="g"><div class="card"><span class="chip">${GR[GM[S.i]]}</span> <b>Soal ${S.i+1} / 40</b><div class="q" style="margin-top:10px">${fm(q[0])}</div>${code}${q[3]?`<div class="q">${fm(q[3])}</div>`:''}
+ ${q[2].map((o,j)=>`<div class="op ${S.ans[S.i]===L[j]?'on':''}" data-j="${j}"><b>${L[j]}</b><span>${fm(o)}</span></div>`).join('')}
+ <div class="row"><button class="btn p" id="pv" ${S.i?'':'disabled'}>◀ Sebelumnya</button>${S.i<39?'<button class="btn p" id="nx">Selanjutnya ▶</button>':'<button class="btn" id="fin">AKHIRI UJIAN</button>'}</div></div>
+ <div class="card"><b>Navigasi Soal</b><div class="nv" style="margin-top:10px">${S.ans.map((a,i)=>`<button class="${i===S.i?'cur':a!=='-'?'a':''}" data-i="${i}">${i+1}</button>`).join('')}</div><p style="font-size:12px;color:var(--m)">🔵 dibuka · 🟢 dijawab · 🔴 belum</p><button class="btn" id="fin2" style="width:100%">KUMPULKAN JAWABAN</button></div></div>`;
+ document.querySelectorAll('.op').forEach(e=>e.onclick=()=>{S.ans[S.i]=L[e.dataset.j];run('simpan',S.tok,S.ans.join('')).catch(()=>{});draw()});
+ document.querySelectorAll('.nv button').forEach(e=>e.onclick=()=>{S.i=+e.dataset.i;draw()});
+ $('#pv').onclick=()=>{S.i--;draw()};if($('#nx'))$('#nx').onclick=()=>{S.i++;draw()};
+ $('#fin2').onclick=confirmEnd;if($('#fin'))$('#fin').onclick=confirmEnd;}
+function confirmEnd(){const d=S.ans.filter(x=>x!=='-').length,m=document.createElement('div');m.className='modal';
+ m.innerHTML=`<div class="card"><h2>Kumpulkan jawaban?</h2><p>Sudah dijawab: <b>${d}</b><br>Belum dijawab: <b>${40-d}</b></p><p style="color:var(--m)">Setelah dikirim, jawaban tidak dapat diubah.</p><button class="btn p" id="b1">KEMBALI MENGERJAKAN</button> <button class="btn" id="b2">KUMPULKAN JAWABAN</button></div>`;
+ document.body.appendChild(m);$('#b1').onclick=()=>m.remove();$('#b2').onclick=()=>{m.remove();submit()};}
+let sending=false;
+async function submit(){if(sending)return;sending=true;clearInterval(S.tick);
+ try{const r=await run('kirim',S.tok,S.ans.join(''));if(r.error)throw new Error(r.error);try{localStorage.removeItem('se_tok')}catch(e){}showResult(r)}catch(e){sending=false;toast('Gagal mengirim, mencoba lagi...');setTimeout(submit,3000)}}
+function showResult(r){$('#hd').classList.add('hide');app.innerHTML=`<div class="card"><div class="hero"><div class="logo">✅</div><h2>Jawaban Berhasil Dikumpulkan</h2></div><p><b>${esc(r.nama)}</b> · Kelas ${esc(r.kelas)}</p><div class="big">${(+r.nilai).toFixed(2)}</div><p style="text-align:center">Nilai akhir</p>
+<div class="stats"><div class="stat"><b>${r.benar}</b>Benar</div><div class="stat"><b>${r.salah}</b>Salah</div><div class="stat"><b>${r.kosong}</b>Tidak dijawab</div><div class="stat"><b>${(+r.persen).toFixed(1)}%</b>Keberhasilan</div></div><p style="text-align:center;color:var(--m)">Terima kasih. Silakan tutup halaman ini.</p></div>`}
+
+/* ---------- GURU ---------- */
+function guruLogin(m){app.innerHTML=`<div class="card"><h2>🔐 Dashboard Guru</h2><label>PIN Guru</label><input id="p" type="password"><div class="err">${typeof m==='string'?m:''}</div><p><button class="btn p" id="lg">Masuk</button> <button class="btn s" id="bk">Kembali</button></p></div>`;
+ $('#bk').onclick=()=>login();$('#lg').onclick=()=>loadGuru($('#p').value);}
+let D=null,PIN='',sortK='nilai',sortD=-1,qs='';
+async function loadGuru(p){try{const r=await run('guruData',p);if(r.error)return guruLogin(r.error);D=r;PIN=p;dash()}catch(e){guruLogin('Gagal terhubung: '+e.message)}}
+function dash(){const fin=D.rows.filter(r=>r.status==='Selesai'),prog=D.rows.length-fin.length,sc=fin.map(r=>r.nilai),avg=sc.length?sc.reduce((a,b)=>a+b,0)/sc.length:0;
+ const bins=[['0-59',0,59.99],['60-69',60,69.99],['70-79',70,79.99],['80-89',80,89.99],['90-100',90,100]].map(b=>[b[0],sc.filter(x=>x>=b[1]&&x<=b[2]).length]);
+ const kl={};fin.forEach(r=>(kl[r.kelas]=kl[r.kelas]||[]).push(r.nilai));const ka=Object.entries(kl).map(([k,v])=>[k,v.reduce((a,b)=>a+b,0)/v.length]);
+ const up=sc.filter(x=>x>=D.kkm).length;
+ const bar=(a,mx)=>a.map(x=>`<div class="r"><span class="l">${esc(x[0])}</span><div class="f" style="width:${mx?x[1]/mx*70:0}%"></div><b>${(+x[1]).toFixed(x[1]%1?1:0)}</b></div>`).join('');
+ let rows=fin.filter(r=>(r.nama+' '+r.kelas).toLowerCase().includes(qs.toLowerCase())).sort((a,b)=>((a[sortK]>b[sortK])-(a[sortK]<b[sortK]))*sortD);
+ app.innerHTML=`<div class="card"><h2>📊 Dashboard Guru</h2><div class="stats"><div class="stat"><b>${fin.length}</b>Sudah mengerjakan</div><div class="stat"><b>${prog}</b>Sedang mengerjakan</div><div class="stat"><b>${avg.toFixed(2)}</b>Rata-rata</div><div class="stat"><b>${sc.length?Math.max(...sc).toFixed(2):'-'}</b>Tertinggi</div><div class="stat"><b>${sc.length?Math.min(...sc).toFixed(2):'-'}</b>Terendah</div></div>
+ <p><button class="btn" id="xl">UNDUH HASIL UJIAN EXCEL (.XLSX)</button> <button class="btn p" id="rf">Muat ulang</button> <button class="btn s" id="ex">Keluar</button></p><small>Daftar “belum mengerjakan” tidak tersedia karena sistem tidak memiliki data roster kelas; yang ditampilkan adalah siswa yang sudah memulai.</small></div>
+ <div class="card ch"><b>Distribusi nilai</b>${bar(bins,Math.max(1,...bins.map(b=>b[1])))}<b>Rata-rata nilai per kelas</b>${bar(ka,100)||'-'}<b>KKM = ${D.kkm}</b>${bar([['≥ KKM',up],['< KKM',sc.length-up]],Math.max(1,sc.length))}</div>
+ <div class="card"><input id="q" placeholder="Cari nama atau kelas..." value="${esc(qs)}"><div class="sc"><table><tr>${[['nama','Nama'],['kelas','Kelas'],['absen','Absen'],['benar','Benar'],['salah','Salah'],['nilai','Nilai'],['mulai','Mulai'],['selesai','Selesai']].map(c=>`<th data-k="${c[0]}">${c[1]}</th>`).join('')}</tr>
+ ${rows.map((r,i)=>`<tr data-r="${D.rows.indexOf(r)}" style="cursor:pointer"><td>${esc(r.nama)}</td><td>${esc(r.kelas)}</td><td>${esc(r.absen)}</td><td>${r.benar}</td><td>${r.salah}</td><td><b>${(+r.nilai).toFixed(2)}</b></td><td>${fmt(r.mulai)}</td><td>${fmt(r.selesai)}</td></tr>`).join('')}</table></div><small>Klik baris untuk melihat jawaban per nomor.</small></div>`;
+ $('#q').oninput=e=>{qs=e.target.value;dash();const q=$('#q');q.focus();q.setSelectionRange(qs.length,qs.length)};
+ document.querySelectorAll('th').forEach(t=>t.onclick=()=>{sortD=sortK===t.dataset.k?-sortD:-1;sortK=t.dataset.k;dash()});
+ document.querySelectorAll('tr[data-r]').forEach(t=>t.onclick=()=>{const r=D.rows[t.dataset.r];const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="card"><h2>${esc(r.nama)}</h2><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-size:13px">${r.jawaban.split('').map((a,i)=>`<span style="padding:3px;border-radius:5px;color:#fff;background:${a==='-'?'#64748b':a===D.kunci[i]?'#16a34a':'#dc2626'}">${i+1}${a}</span>`).join('')}</div><p><button class="btn p" id="c">Tutup</button></p></div>`;document.body.appendChild(m);$('#c').onclick=()=>m.remove()});
+ $('#rf').onclick=()=>loadGuru(PIN);$('#ex').onclick=()=>{D=null;PIN='';login()};$('#xl').onclick=excel;}
+
+async function excel(){const fin=D.rows.filter(r=>r.status==='Selesai');if(!fin.length)return toast('Belum ada siswa yang menyelesaikan ujian.');
+ const W=new ExcelJS.Workbook(),th=ws=>{const h=ws.getRow(1);h.font={bold:true,color:{argb:'FFFFFFFF'}};h.eachCell(c=>c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF1456C8'}})},
+ bd=ws=>ws.eachRow(r=>r.eachCell(c=>c.border={top:{style:'thin'},left:{style:'thin'},bottom:{style:'thin'},right:{style:'thin'}})),
+ wd=(ws,w)=>w.forEach((x,i)=>ws.getColumn(i+1).width=x);
+ const R=W.addWorksheet('REKAP NILAI'),T=W.addWorksheet('DETAIL JAWABAN'),A=W.addWorksheet('ANALISIS HASIL');
+ R.addRow(['No.','Nama Siswa','Kelas','Nomor Absen','NIS','Benar','Salah','Tidak Dijawab','Nilai Akhir','Waktu Mulai','Waktu Selesai','Status Ujian']);
+ T.addRow(['Nama Siswa','Kelas','Nomor Absen','Nomor Soal','Jawaban Siswa','Kunci Jawaban','Status Benar/Salah']);
+ const D2="'DETAIL JAWABAN'!";
+ D.rows.forEach((r,i)=>{const n=i+2,ok=r.status==='Selesai',f=s=>ok?{formula:`COUNTIFS(${D2}$A:$A,B${n},${D2}$B:$B,C${n},${D2}$C:$C,D${n},${D2}$G:$G,"${s}")`,result:s==='Benar'?r.benar:s==='Salah'?r.salah:r.kosong}:'';
+  R.addRow([i+1,r.nama,r.kelas,r.absen,r.nis||'',f('Benar'),f('Salah'),f('Tidak Dijawab'),ok?{formula:`F${n}/40*100`,result:r.nilai}:'',fmt(r.mulai),fmt(r.selesai),ok?'Selesai':'Belum selesai']);
+  if(ok)r.jawaban.split('').forEach((a,k)=>T.addRow([r.nama,r.kelas,r.absen,k+1,a==='-'?'-':a,D.kunci[k],a==='-'?'Tidak Dijawab':a===D.kunci[k]?'Benar':'Salah']))});
+ R.getColumn(9).numFmt='0.00';wd(R,[6,28,10,13,14,8,8,14,12,22,22,16]);wd(T,[28,10,13,12,14,14,18]);
+ [R,T].forEach(ws=>{th(ws);bd(ws);ws.views=[{state:'frozen',ySplit:1}]});R.autoFilter='A1:L'+(D.rows.length+1);T.autoFilter='A1:G'+T.rowCount;
+ const N="'REKAP NILAI'!",sc=fin.map(r=>r.nilai),n=sc.length,tu=sc.filter(x=>x>=D.kkm).length,avg=sc.reduce((a,b)=>a+b,0)/n;
+ A.addRow(['ANALISIS HASIL','']);A.addRow(['KKM',D.kkm]);
+ [['Jumlah peserta ujian',`COUNTIF(${N}L:L,"Selesai")`,n],['Nilai tertinggi',`MAX(${N}I:I)`,Math.max(...sc)],['Nilai terendah',`MIN(${N}I:I)`,Math.min(...sc)],['Nilai rata-rata',`AVERAGE(${N}I:I)`,avg],['Jumlah siswa tuntas',`COUNTIF(${N}I:I,">="&B2)`,tu],['Jumlah siswa belum tuntas',`B3-B7`,n-tu],['Persentase ketuntasan (%)',`B7/B3*100`,tu/n*100]].forEach(x=>A.addRow([x[0],{formula:x[1],result:x[2]}]));
+ for(let r=3;r<=9;r++)A.getCell('B'+r).numFmt=r===3||r===7||r===8?'0':'0.00';
+ A.addRow([]);const h=A.addRow(['Soal','Kunci','Benar','Salah','Tidak Dijawab','% Benar']);const s0=h.number+1;
+ for(let k=0;k<40;k++){const m=s0+k,c=x=>`COUNTIFS(${D2}$D:$D,A${m},${D2}$G:$G,"${x}")`,b=fin.filter(r=>r.jawaban[k]===D.kunci[k]).length,e=fin.filter(r=>r.jawaban[k]==='-').length;
+  A.addRow([k+1,D.kunci[k],{formula:c('Benar'),result:b},{formula:c('Salah'),result:n-b-e},{formula:c('Tidak Dijawab'),result:e},{formula:`C${m}/B$3*100`,result:b/n*100}]);A.getCell('F'+m).numFmt='0.00'}
+ const e0=s0+39,bs=[...Array(40).keys()].map(k=>fin.filter(r=>r.jawaban[k]===D.kunci[k]).length),mx=bs.indexOf(Math.max(...bs)),mn=bs.indexOf(Math.min(...bs));
+ A.addRow([]);A.addRow(['Soal paling banyak dijawab benar',{formula:`INDEX(A${s0}:A${e0},MATCH(MAX(C${s0}:C${e0}),C${s0}:C${e0},0))`,result:mx+1}]);
+ A.addRow(['Soal paling banyak dijawab salah/kosong (benar paling sedikit)',{formula:`INDEX(A${s0}:A${e0},MATCH(MIN(C${s0}:C${e0}),C${s0}:C${e0},0))`,result:mn+1}]);
+ A.getCell('A1').font={bold:true,size:14};h.font={bold:true,color:{argb:'FFFFFFFF'}};h.eachCell(c=>c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF1456C8'}});wd(A,[52,14,10,10,15,12]);
+ for(let r=2;r<=9;r++)A.getRow(r).eachCell(c=>c.border={top:{style:'thin'},left:{style:'thin'},bottom:{style:'thin'},right:{style:'thin'}});
+ const buf=await W.xlsx.writeBuffer(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+ a.download='Hasil_ASAS_Koding_KA_X_'+new Date().toISOString().slice(0,10)+'.xlsx';document.body.appendChild(a);a.click();a.remove();}
+
+(async()=>{let t=null;try{t=localStorage.getItem('se_tok')}catch(e){}
+ if(t){try{const r=await run('lanjut',t);if(r.selesai)return showResult(r);if(!r.error)return begin(r)}catch(e){}}
+ login();})();
+</script></body></html>
